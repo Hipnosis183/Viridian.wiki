@@ -12,6 +12,7 @@
 - [Video Formats, Codecs \& Encoders](#video-formats-codecs--encoders)
   - [Supported Video Formats](#supported-video-formats)
   - [Supported Video Codecs/Encoders](#supported-video-codecsencoders)
+  - [Unsupported Formats, Codecs \& Encoders](#unsupported-formats-codecs--encoders)
 - [Video Encoding](#video-encoding)
   - [Variable Bitrate](#variable-bitrate)
   - [Constant Bitrate](#constant-bitrate)
@@ -88,6 +89,14 @@ Similarly to containers, supported video codecs are also limited by the native H
 [av1](https://trac.ffmpeg.org/wiki/Encode/AV1) | **Alliance for Open Media AV1**
 - Successor to VP9, aims to be the same but better, with greater focus on high resolution videos and online streaming. Produces the highest bitrate savings, but encoding performance is terrible compared with both VP9 and HEVC.
   - **Encoders**: libaom-av1, libsvtav1, librav1e
+
+## Unsupported Formats, Codecs & Encoders
+
+While formats/codecs/encoders not natively supported by Electron/Chromium's video player can still be manipulated with Viridian, there are some limitations to keep in mind.
+
+First of all, not all codecs have encoders available. This is a FFmpeg limitation, so there's nothing I can do about it. In such cases where encoding is needed, the only solution is to transcode to another format/codec (defaults to mp4/h264). Alternatively, if the codec in use does support encoding, but it's not available through the user interface, you can always modify the output command manually with the desired encoder and options. You can check codec compatibility by running `ffmpeg -codecs` in the command line.
+
+For exclusively lossless operations (like video cut/clips), the video format is maintained, so you should not experience any of the issues mentioned above.
 
 # Video Encoding
 
