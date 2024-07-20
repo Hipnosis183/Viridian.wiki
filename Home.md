@@ -22,6 +22,7 @@
   - [Clips Concatenation (Output Mode)](#clips-concatenation-output-mode)
 - [Miscellaneous](#miscellaneous)
   - [Audio Editing](#audio-editing)
+  - [Hardware Acceleration](#hardware-acceleration)
   - [Video Thumbnails](#video-thumbnails)
 
 # Video Filters
@@ -211,6 +212,16 @@ When video concatenation is disabled, each clip will have only one phase of enco
 ## Audio Editing
 
 Audio streams cannot be modified (unless done manually). When exporting a video file, the audio stream will be either copied or removed.
+
+## Hardware Acceleration
+
+[Hardware-accelerated encoders](https://trac.ffmpeg.org/wiki/HWAccelIntro) are not supported by default due to several factors:
+
+- FFmpeg needs to be built with support for them.
+- They are very system dependant, and usually requires to install custom third-party/proprietary software.
+- It'd be a mess to implement, from the design and programming perspective.
+
+Still, you can supply you own FFmpeg build if needed and manually edit the output commands accordingly.
 
 ## Video Thumbnails
 
