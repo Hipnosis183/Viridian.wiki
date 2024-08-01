@@ -94,7 +94,7 @@ Similarly to containers, supported video codecs are also limited by the native H
 
 While formats/codecs/encoders not natively supported by Electron/Chromium's video player can still be manipulated with Viridian, there are some limitations to keep in mind.
 
-First of all, not all codecs have encoders available. This is a FFmpeg limitation, so there's nothing I can do about it. In such cases where encoding is needed, the only solution is to transcode to another format/codec (defaults to mp4/h264). Alternatively, if the codec in use does support encoding, but it's not available through the user interface, you can always modify the output command manually with the desired encoder and options. You can check codec compatibility by running `ffmpeg -codecs` in the command line.
+First of all, not all codecs have encoders available. This is a FFmpeg limitation, so there's nothing I can do about it. In such cases where encoding is needed, the only solution is to transcode to another format/codec (defaults to mp4/h264). Alternatively, if the codec in use does support encoding, but it's not available through the user interface, you can always modify the output command manually with the desired encoder and options. You can check codec compatibility support in the export dialog.
 
 For exclusively lossless operations (like video cut/clips), the video format is maintained, so you should not experience any of the issues mentioned above.
 
